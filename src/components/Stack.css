@@ -1,0 +1,121 @@
+.stack__lead {
+  margin-bottom: 40px;
+}
+
+.stack__table {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--line);
+}
+
+.stack__row {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 24px 32px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+  align-items: start;
+}
+
+.stack__category {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding-top: 6px;
+}
+
+.stack__dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  flex-shrink: 0;
+  margin-top: 5px;
+}
+
+.stack__category-name {
+  font-family: var(--mono);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.5;
+}
+
+.stack__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.stack-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 12px;
+  background: #14161b;
+  border: 1px solid var(--chipbd);
+  border-radius: 6px;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: #cfd3da;
+  white-space: nowrap;
+  transition: transform 220ms ease, border-color 220ms ease, background-color 220ms ease, color 220ms ease;
+}
+
+.stack-chip:hover {
+  transform: translateY(-2px);
+  border-color: #3a3f4a;
+  background: #191c22;
+  color: #f2f3f5;
+}
+
+.stack-chip__icon {
+  width: 16px;
+  height: 16px;
+  display: block;
+  flex-shrink: 0;
+  object-fit: contain;
+  border-radius: 2px;
+}
+
+.stack-chip__label {
+  line-height: 1.2;
+}
+
+.stack__note {
+  margin-top: 28px;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--muted2);
+  line-height: 1.7;
+}
+
+@media (max-width: 980px) {
+  .stack__row {
+    grid-template-columns: 200px minmax(0, 1fr);
+    gap: 18px 24px;
+  }
+}
+
+@media (max-width: 700px) {
+  .stack__row {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    padding: 18px 0;
+  }
+  .stack__category {
+    padding-top: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .stack-chip {
+    white-space: normal;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stack-chip,
+  .stack-chip__dot {
+    transition: none;
+  }
+}

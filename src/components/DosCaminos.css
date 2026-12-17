@@ -1,0 +1,126 @@
+.doscaminos {
+  padding: 72px 0 80px;
+  background: var(--bg);
+}
+
+.doscaminos__intro {
+  margin-bottom: 36px;
+}
+
+.doscaminos__title {
+  margin-bottom: 0;
+}
+
+.doscaminos__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.doscaminos__card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 32px 32px 30px;
+  min-width: 0;
+  transition: transform 280ms ease, border-color 280ms ease, box-shadow 280ms ease;
+}
+
+.doscaminos__card:hover {
+  transform: translateY(-3px);
+  border-color: var(--line2);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.16);
+}
+
+.doscaminos__num {
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 16px;
+  letter-spacing: 0.06em;
+}
+
+.doscaminos__card-title {
+  font-size: 26px;
+  line-height: 1.2;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 14px;
+}
+
+.doscaminos__card-text {
+  font-size: 16px;
+  line-height: 1.75;
+  color: var(--muted);
+  margin-bottom: 22px;
+  max-width: 520px;
+}
+
+.doscaminos__list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.doscaminos__list li {
+  position: relative;
+  padding-left: 18px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: #d5d8de;
+}
+
+.doscaminos__list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.doscaminos__close {
+  margin-top: 28px;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  font-family: var(--mono);
+  font-size: 14px;
+  line-height: 1.75;
+  color: #cfd3da;
+  max-width: 900px;
+}
+
+.doscaminos__close-marker {
+  color: var(--accent);
+  font-weight: 700;
+  flex-shrink: 0;
+  letter-spacing: -0.02em;
+}
+
+@media (max-width: 900px) {
+  .doscaminos__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .doscaminos {
+    padding: 60px 0 64px;
+  }
+  .doscaminos__card {
+    padding: 26px 22px;
+  }
+  .doscaminos__card-title {
+    font-size: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .doscaminos__card {
+    transition: none;
+  }
+}

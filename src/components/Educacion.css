@@ -1,0 +1,140 @@
+.educacion__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 0.8fr);
+  gap: 32px;
+  margin-top: 36px;
+  align-items: start;
+}
+
+.educacion__main {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.edu-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 28px 28px 26px;
+}
+
+.edu-card--degree {
+  padding: 32px 32px 30px;
+}
+
+.edu-card__label {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted2);
+  margin-bottom: 16px;
+}
+
+.edu-card__degree-title {
+  font-size: clamp(24px, 3vw, 32px);
+  line-height: 1.2;
+  color: var(--text);
+  margin-bottom: 12px;
+  font-weight: 700;
+}
+
+.edu-card__meta {
+  font-size: 16px;
+  color: var(--muted);
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.edu-card__place {
+  color: var(--text);
+}
+
+.edu-card__sep {
+  color: var(--muted2);
+}
+
+.edu-card__period {
+  font-family: var(--mono);
+  font-size: 14px;
+  color: var(--muted2);
+}
+
+.educacion__block .edu-card__label {
+  margin-bottom: 14px;
+}
+
+.edu-certs {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  border-top: 1px solid var(--line);
+}
+
+.edu-certs__item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.edu-certs__main {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.edu-certs__name {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--text);
+  line-height: 1.4;
+}
+
+.edu-certs__org {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.edu-certs__year {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--muted2);
+  flex-shrink: 0;
+  padding-top: 2px;
+}
+
+.edu-card__text {
+  font-size: 16px;
+  line-height: 1.8;
+  color: var(--muted);
+}
+
+@media (max-width: 980px) {
+  .educacion__grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .educacion__side {
+    max-width: 620px;
+  }
+}
+
+@media (max-width: 600px) {
+  .edu-card,
+  .edu-card--degree {
+    padding: 24px 22px;
+  }
+  .edu-certs__item {
+    flex-direction: column;
+    gap: 6px;
+  }
+}

@@ -1,0 +1,27 @@
+:root {
+  /* palette */
+  --bg: #0b0c0e;
+  --band: #101114;
+  --surface: #121317;
+  --surface2: #16181d;
+  --line: #20222a;
+  --line2: #2a2d36;
+  --text: #ecedef;
+  --muted: #aeb3bd;
+  --muted2: #8b909a;
+  --faint: #5c616b;
+  --accent: #3d7bff;
+  --accentInk: #0b0c0e;
+  --orange: #e95420;
+  --chipbd: #23262e;
+
+  /* type */
+  --font: 'Ubuntu', system-ui, -apple-system, sans-serif;
+  --mono: 'Ubuntu Mono', ui-monospace, 'SFMono-Regular', monospace;
+
+  /* layout */
+  --max: 1180px;
+  --radius: 12px;
+  --radius-lg: 14px;
+  --transition: 200ms ease;
+}
