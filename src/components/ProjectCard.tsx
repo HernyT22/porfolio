@@ -1,27 +1,81 @@
+import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
+import { zeltaCard } from '../data/zeltaMedia'
 import type { Project } from '../data/projects'
 import { ArrowUpRight, PlayIcon } from './Icons'
-import Window from './Window'
+import TechChip from './TechChip'
+import WindowFrame from './WindowFrame'
 import './ProjectCard.css'
 
 export default function ProjectCard({ project }: { project: Project }) {
   const to = `/proyecto/${project.slug}`
+  const total = project.stackGroups ? project.stackGroups.reduce((n, g) => n + g.items.length, 0) : project.stack.length
+  const extra = total - project.stack.length
+  const isZelta = project.slug === 'zelta'
+  const videoRef = useRef<HTMLVideoElement>(null)
+  const cardRef = useRef<HTMLElement>(null)
+
+  useEffect(() => {
+    const video = videoRef.current
+    const card = cardRef.current
+    if (!video || !card) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const play = () => {
+      video.play().catch(() => {})
+    }
+    const stop = () => video.pause()
+    if (window.matchMedia('(hover: hover)').matches) {
+      card.addEventListener('mouseenter', play)
+      card.addEventListener('mouseleave', stop)
+      card.addEventListener('focusin', play)
+      card.addEventListener('focusout', stop)
+      return () => {
+        card.removeEventListener('mouseenter', play)
+        card.removeEventListener('mouseleave', stop)
+        card.removeEventListener('focusin', play)
+        card.removeEventListener('focusout', stop)
+      }
+    }
+    const io = new IntersectionObserver(
+      ([e]) => (e.isIntersecting ? play() : stop()),
+      { threshold: 0.6 },
+    )
+    io.observe(card)
+    return () => io.disconnect()
+  }, [])
 
   return (
-    <article className="project-card">
+    <article className="project-card" ref={cardRef}>
       <Link className="project-card__overlay-link" to={to} aria-label={`Ver caso ${project.name}`} />
 
       <div className="project-card__media-link">
-        <Window title={`${project.name.toLowerCase()} — Archivos`} className="project-card__window">
-          <div className="project-card__media">
+        <WindowFrame title={`${project.name.toLowerCase()} — Archivos`} className="project-card__window">
+          <div className={`project-card__media${isZelta ? ' project-card__media--video' : ''}`}>
+            {isZelta ? (
+              <>
+                <img src={zeltaCard.poster} alt={zeltaCard.alt} width={1920} height={1080} decoding="async" />
+                <video
+                  ref={videoRef}
+                  src={zeltaCard.video}
+                  muted
+                  loop
+                  playsInline
+                  preload="none"
+                  poster={zeltaCard.poster}
+                  aria-hidden="true"
+                  tabIndex={-1}
+                />
+              </>
+            ) : (
             <div className="media-placeholder">
               <span className="media-placeholder__play">
                 <PlayIcon />
               </span>
               <span className="media-placeholder__label">captura / video</span>
             </div>
+            )}
           </div>
-        </Window>
+        </WindowFrame>
       </div>
 
       <div className="project-card__body">
@@ -33,10 +87,13 @@ export default function ProjectCard({ project }: { project: Project }) {
 
         <div className="project-card__stack" aria-label="Stack">
           {project.stack.map((s) => (
-            <span className="chip chip--sm" key={s}>
-              {s}
-            </span>
+            <TechChip name={s} key={s} />
           ))}
+          {extra > 0 ? (
+            <span className="chip chip--sm" title={`${extra} tecnologías más en el caso`}>
+              +{extra}
+            </span>
+          ) : null}
         </div>
 
         <div className="project-card__footer">

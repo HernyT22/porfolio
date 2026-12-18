@@ -6,7 +6,10 @@ export type Project = {
   statusLabel: string
   year: string
   short: string
+  /** Tecnologías más representativas (tarjeta). */
   stack: string[]
+  /** Stack completo agrupado (página del caso). */
+  stackGroups?: { title: string; items: string[] }[]
   liveUrl?: string
   repoUrl?: string
   client: string
@@ -17,6 +20,7 @@ export type Project = {
   decisions: { title: string; text: string }[]
   results: string[]
   next: string[]
+  learned?: string[]
   galleryCount: number
 }
 
@@ -27,10 +31,23 @@ export const projects: Project[] = [
     type: 'Gestión + Web + Automatizaciones',
     status: 'active',
     statusLabel: 'activo',
-    year: '2022 — actualidad',
+    year: '2025',
     short:
       'Sitio, panel y API con buscador por ubicación y precios en doble moneda. Bots que cargan y editan propiedades en varios portales.',
-    stack: ['React', 'TypeScript', 'Node.js', 'MySQL', 'FastAPI'],
+    stack: ['React', 'Node.js', 'FastAPI', 'MySQL', 'Playwright', 'VPS Ubuntu'],
+    stackGroups: [
+      {
+        title: 'Frontend',
+        items: ['React', 'TypeScript', 'Vite', 'Tailwind', 'Material UI', 'Radix UI', 'React Router', 'React Hook Form', 'Zustand', 'Axios', 'Google Maps', 'PWA'],
+      },
+      { title: 'Backend', items: ['Node.js', 'Express', 'Python', 'FastAPI', 'JWT', 'bcrypt', 'Multer', 'Sharp'] },
+      { title: 'Base de datos', items: ['MySQL'] },
+      {
+        title: 'Automatización',
+        items: ['Playwright', 'Proxies residenciales', 'Cola de trabajos', 'Zonaprop API', 'Inmoup API', 'Argenprop'],
+      },
+      { title: 'Infra / DevOps', items: ['VPS Ubuntu', 'Nginx', 'Certbot', 'GitHub Actions', 'PM2', 'systemd'] },
+    ],
     liveUrl: 'https://web.zeltainmobiliaria.com/',
     client: 'Zelta Inmobiliaria',
     tagline:
@@ -41,6 +58,7 @@ export const projects: Project[] = [
       'Panel de administración para cargar y gestionar cada propiedad desde un solo lugar.',
       'API propia que conecta el panel, el sitio y las automatizaciones.',
       'Bots que cargan y editan las propiedades en varios portales automáticamente.',
+      'Infraestructura propia en un VPS Linux, con automatizaciones en Playwright que usan proxies residenciales.',
     ],
     role: 'Diseñé y construí todo el sistema de punta a punta: frontend, backend, base de datos, las automatizaciones y el despliegue en servidor. Relevé el proceso con el cliente y lo mantengo en producción.',
     decisions: [
@@ -63,6 +81,10 @@ export const projects: Project[] = [
       '[Completar: otros resultados o métricas]',
     ],
     next: ['[Completar: qué falta hoy o qué se viene]'],
+    learned: [
+      'Con Zelta aprendí DevOps, deploy y operación de servidores: desde configurar el VPS hasta mantenerlo estable en producción.',
+      'También aprendí a automatizar a escala: bots que trabajan solos, con colas de trabajos y proxies residenciales.',
+    ],
     galleryCount: 4,
   },
   {

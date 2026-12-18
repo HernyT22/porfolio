@@ -1,6 +1,6 @@
 import { site } from '../data/site'
 import { DownloadIcon } from './Icons'
-import Window from './Window'
+import WindowFrame from './WindowFrame'
 import './SobreMi.css'
 
 export default function SobreMi() {
@@ -9,7 +9,7 @@ export default function SobreMi() {
       <div className="container sobre-mi__inner">
         <div className="sobre-mi__photo-col" data-reveal-item>
           <p className="kicker">03 — Sobre mí</p>
-          <Window title="hernan — Foto" className="sobre-mi__window">
+          <WindowFrame title="hernan — Foto" className="sobre-mi__window">
             <div className="sobre-mi__photo">
               <img
                 src="/media/sobremi/Retrato%20profesional%20con%20brazos%20cruzados.png"
@@ -19,7 +19,7 @@ export default function SobreMi() {
                 decoding="async"
               />
             </div>
-          </Window>
+          </WindowFrame>
           <div className="sobre-mi__tags">
             <span className="chip">full time</span>
             <span className="chip">remoto</span>

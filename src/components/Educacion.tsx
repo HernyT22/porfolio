@@ -1,5 +1,5 @@
 import { education } from '../data/education'
-import Window from './Window'
+import WindowFrame from './WindowFrame'
 import './Educacion.css'
 
 function CredentialCheck() {
@@ -22,7 +22,7 @@ export default function Educacion() {
 
         <div className="educacion__grid">
           {education.programs.map((program) => (
-            <Window
+            <WindowFrame
               className="edu-window"
               title={`${program.institution.toLowerCase()} — educación`}
               key={program.key}
@@ -75,7 +75,7 @@ export default function Educacion() {
                   </div>
                 </div>
               </article>
-            </Window>
+            </WindowFrame>
           ))}
         </div>
 

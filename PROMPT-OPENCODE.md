@@ -151,7 +151,7 @@ Implementá la plantilla completa y usá **Zelta** como caso cargado de ejemplo 
 5. **Verda App** — slug `verda` — "App" — en desarrollo — "Proyecto en marcha para Verda. Detalle del caso próximamente." — stack: React.
 
 ### Caso Zelta (contenido completo de la página)
-- Tipo: "Gestión + Web + Automatizaciones". Estado: activo. Año: "2022 — actualidad".
+- Tipo: "Gestión + Web + Automatizaciones". Estado: activo. Año: "2025".
 - Bajada: "Plataforma de gestión, sitio público y bots que publican las propiedades solos en todos los portales."
 - CÓMO SURGIÓ: "Zelta cargaba cada propiedad a mano en varios portales inmobiliarios, repitiendo el mismo trabajo una y otra vez y perdiendo horas. Necesitaban un solo lugar para gestionar todo y que la publicación se hiciera sola."
 - QUÉ HACE: Sitio público con buscador por ubicación y precios en doble moneda · Panel de administración para cargar y gestionar cada propiedad desde un solo lugar · API propia que conecta el panel, el sitio y las automatizaciones · Bots que cargan y editan las propiedades en varios portales automáticamente.

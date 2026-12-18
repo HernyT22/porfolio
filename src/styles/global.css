@@ -351,3 +351,7 @@ p {
     justify-content: center;
   }
 }
+
+.chip--icon {
+  gap: 6px;
+}

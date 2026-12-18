@@ -1,4 +1,5 @@
 import { stackGroups } from '../data/stack'
+import TechIcon, { hasTechIcon } from './TechIcon'
 import './Stack.css'
 
 function StackIcon({ src }: { src: string }) {
@@ -48,7 +49,11 @@ export default function Stack() {
               <div className="stack__chips">
                 {group.chips.map((chip) => (
                   <span className="stack-chip" key={chip.name} title={chip.name}>
-                    <StackIcon src={chip.icon} />
+                    {hasTechIcon(chip.name) ? (
+                      <TechIcon name={chip.name} size={16} />
+                    ) : (
+                      <StackIcon src={chip.icon} />
+                    )}
                     <span className="stack-chip__label">{chip.name}</span>
                   </span>
                 ))}

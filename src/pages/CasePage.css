@@ -192,8 +192,8 @@
 
 /* aside */
 .case-aside {
-  position: sticky;
-  top: 82px;
+  /* fija en el flujo normal: sin sticky, sin animaciones */
+  min-width: 0;
 }
 
 .case-aside__card {
@@ -376,10 +376,6 @@
     grid-template-columns: 1fr;
     gap: 44px;
   }
-  .case-aside {
-    position: static;
-    order: -1;
-  }
   .case-aside__card {
     max-width: 100%;
   }
@@ -446,4 +442,48 @@
     text-align: left;
     margin-left: 0;
   }
+}
+
+@media (max-width: 760px) {
+  .case-hero__media-inner--live {
+    aspect-ratio: auto;
+    height: 70vh;
+  }
+}
+
+/* barra de URL del marco de Zelta (slot toolbar de WindowFrame) */
+.case-hero__url {
+  flex: 1;
+  min-width: 0;
+  padding: 6px 14px;
+  font-size: 13px;
+  color: var(--muted);
+  background: #1e1e1e;
+  border-radius: 8px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.case-hero__open {
+  flex-shrink: 0;
+  padding: 6px 12px;
+  font-size: 13px;
+}
+
+.case-aside__group + .case-aside__group {
+  margin-top: 16px;
+}
+
+.case-aside__group-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.case-aside .chip,
+.case-aside .chip:hover {
+  transition: none;
+  transform: none;
 }

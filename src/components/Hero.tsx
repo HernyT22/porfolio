@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { site } from '../data/site'
 import { ArrowRight, DownloadIcon } from './Icons'
-import Window from './Window'
+import WindowFrame from './WindowFrame'
 import './Hero.css'
 
 const chips = [
@@ -16,11 +16,11 @@ const chips = [
 ]
 
 const terminalLines = [
-  { kind: 'cmd' as const, prompt: 'hernan@dev', path: '~', text: 'whoami' },
+  { kind: 'cmd' as const, prompt: 'hernan@ubuntu', path: '~', text: 'whoami' },
   { kind: 'out' as const, text: 'Hernán Guevara - desarrollador full stack' },
-  { kind: 'cmd' as const, prompt: 'hernan@dev', path: '~', text: 'cat stack.txt' },
+  { kind: 'cmd' as const, prompt: 'hernan@ubuntu', path: '~', text: 'cat stack.txt' },
   { kind: 'out' as const, text: 'React - Node - Python - Vite - FastAPI' },
-  { kind: 'cmd' as const, prompt: 'hernan@dev', path: '~', text: './desplegar.sh' },
+  { kind: 'cmd' as const, prompt: 'hernan@ubuntu', path: '~', text: './desplegar.sh' },
   { kind: 'ok' as const, text: 'en producción' },
 ]
 
@@ -136,7 +136,7 @@ export default function Hero() {
         </div>
 
         <div className="hero__visual hero__reveal" style={{ ['--delay' as string]: '280ms' }}>
-          <Window title="terminal — bash" barTone="terminal" className="hero__terminal-window">
+          <WindowFrame title="hernan@ubuntu: ~" variant="terminal" className="hero__terminal-window">
             <div className="terminal" aria-label="Terminal decorativa mostrando habilidades">
               {visibleLines.map((line, i) => {
                 if (line.kind === 'cmd') {
@@ -166,7 +166,7 @@ export default function Hero() {
 
               {typingLineIndex !== null && (
                 <div className="terminal__line">
-                  <span className="terminal__prompt">hernan@dev</span>
+                  <span className="terminal__prompt">hernan@ubuntu</span>
                   <span className="terminal__sep">:</span>
                   <span className="terminal__path">~</span>
                   <span className="terminal__dollar">$</span>
@@ -177,7 +177,7 @@ export default function Hero() {
 
               {showFinalPrompt && typingLineIndex === null && (
                 <div className="terminal__line">
-                  <span className="terminal__prompt">hernan@dev</span>
+                  <span className="terminal__prompt">hernan@ubuntu</span>
                   <span className="terminal__sep">:</span>
                   <span className="terminal__path">~</span>
                   <span className="terminal__dollar">$</span>
@@ -185,7 +185,7 @@ export default function Hero() {
                 </div>
               )}
             </div>
-          </Window>
+          </WindowFrame>
         </div>
       </div>
 

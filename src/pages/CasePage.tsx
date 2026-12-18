@@ -3,8 +3,11 @@ import { getProject, getProjectIndex, projects } from '../data/projects'
 import { site } from '../data/site'
 import TopBar from '../components/TopBar'
 import Footer from '../components/Footer'
-import Window from '../components/Window'
+import TechChip from '../components/TechChip'
+import WindowFrame from '../components/WindowFrame'
 import { ArrowLeft, ArrowRight, ArrowUpRight, ExternalIcon, PlayIcon } from '../components/Icons'
+import ZeltaHero from '../components/ZeltaHero'
+import ZeltaGallery from '../components/ZeltaGallery'
 import { useReveal } from '../hooks/useReveal'
 import './CasePage.css'
 
@@ -87,11 +90,31 @@ export default function CasePage() {
             </div>
 
             <div data-reveal-item>
-              <Window title={`${project.name.toLowerCase()} — Vista principal`} className="case-hero__media">
-              <div className="case-hero__media-inner">
-                <Placeholder label="Captura o video principal del proyecto" />
+              <WindowFrame
+                title={project.slug === 'zelta' ? 'zelta — Web' : `${project.name.toLowerCase()} — Vista principal`}
+                className="case-hero__media"
+                toolbar={
+                  project.slug === 'zelta' ? (
+                    <>
+                      <span className="case-hero__url" title="https://web.zeltainmobiliaria.com">
+                        web.zeltainmobiliaria.com
+                      </span>
+                      <a className="btn btn--primary case-hero__open" href="https://web.zeltainmobiliaria.com" target="_blank" rel="noopener noreferrer">
+                        <span>Abrir sitio</span>
+                        <ExternalIcon size={14} />
+                      </a>
+                    </>
+                  ) : undefined
+                }
+              >
+              <div className={`case-hero__media-inner${project.slug === 'zelta' ? ' case-hero__media-inner--live' : ''}`}>
+                {project.slug === 'zelta' ? (
+                  <ZeltaHero />
+                ) : (
+                  <Placeholder label="Captura o video principal del proyecto" />
+                )}
               </div>
-              </Window>
+              </WindowFrame>
             </div>
           </div>
         </section>
@@ -163,22 +186,41 @@ export default function CasePage() {
                 </ul>
               </article>
 
+              {project.learned ? (
+                <article className="case-block" data-reveal-item>
+                  <p className="kicker">Aprendizajes</p>
+                  <h2 className="case-block__title">Lo que aprendí</h2>
+                  <ul className="case-list">
+                    {project.learned.map((item) => (
+                      <li className="case-list__item" key={item}>
+                        <span className="case-list__bullet" aria-hidden="true" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </article>
+              ) : null}
+
               <article className="case-block case-block--gallery" data-reveal-item>
                 <p className="kicker">Galería</p>
                 <h2 className="case-block__title">Capturas</h2>
-                <div className="case-gallery">
-                  {gallery.map((n) => (
-                    <div className="case-gallery__item" key={n}>
-                      <div className="case-gallery__media">
-                        <Placeholder label={`captura ${n}`} />
+                {project.slug === 'zelta' ? (
+                  <ZeltaGallery />
+                ) : (
+                  <div className="case-gallery">
+                    {gallery.map((n) => (
+                      <div className="case-gallery__item" key={n}>
+                        <div className="case-gallery__media">
+                          <Placeholder label={`captura ${n}`} />
+                        </div>
                       </div>
-                    </div>
-                  ))}
-                </div>
+                    ))}
+                  </div>
+                )}
               </article>
             </div>
 
-            <aside className="case-aside" aria-label="Ficha del proyecto" data-reveal-item>
+            <aside className="case-aside" aria-label="Ficha del proyecto">
               <div className="case-aside__card">
                 <p className="case-aside__label">Ficha del proyecto</p>
 
@@ -199,11 +241,24 @@ export default function CasePage() {
 
                 <div className="case-aside__stack">
                   <p className="case-aside__stack-label">Stack</p>
-                  <div className="case-aside__chips">
-                    {project.stack.map((s) => (
-                      <span className="chip chip--sm" key={s}>{s}</span>
-                    ))}
-                  </div>
+                  {project.stackGroups ? (
+                    project.stackGroups.map((g) => (
+                      <div className="case-aside__group" key={g.title}>
+                        <p className="case-aside__group-title">{g.title}</p>
+                        <div className="case-aside__chips">
+                          {g.items.map((s) => (
+                            <TechChip name={s} key={s} />
+                          ))}
+                        </div>
+                      </div>
+                    ))
+                  ) : (
+                    <div className="case-aside__chips">
+                      {project.stack.map((s) => (
+                        <TechChip name={s} key={s} />
+                      ))}
+                    </div>
+                  )}
                 </div>
 
                 <div className="case-aside__actions">

@@ -1,0 +1,96 @@
+/* Ventana simulada estilo Ubuntu / GNOME (Yaru) */
+.wf {
+  display: flex;
+  flex-direction: column;
+  background: #1e1e1e;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px 12px 8px 8px;
+  overflow: hidden;
+}
+
+.wf__bar {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  height: 40px;
+  padding: 0 10px 0 14px;
+  background: #2c2c2c;
+}
+
+.wf__title {
+  grid-column: 2;
+  max-width: 100%;
+  font-family: var(--font);
+  font-size: 13px;
+  font-weight: 700;
+  color: #e6e6e6;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.wf__controls {
+  grid-column: 3;
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.wf__ctrl {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #3a3a3a;
+  color: #d0d0d0;
+}
+
+.wf__ctrl--close {
+  background: #e95420;
+  color: #fff;
+}
+
+.wf__toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  background: #2c2c2c;
+}
+
+.wf__body {
+  flex: 1;
+  min-height: 0;
+}
+
+.wf--terminal {
+  background: #300a24;
+}
+
+.wf--terminal .wf__bar {
+  background: #3b1230;
+}
+
+@media (max-width: 480px) {
+  .wf__title {
+    font-size: 12px;
+  }
+}
+
+.wf__ctrl--btn {
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+.wf__ctrl--btn:hover {
+  background: #ff6a3d;
+}
+
+.wf__ctrl--btn:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
