@@ -25,7 +25,7 @@ npm run preview    # sirve el build localmente
 - `public/media/logos/` — logos de empresas.
 - `public/media/proyectos/{slug}/` — capturas/videos de cada proyecto (placeholders por ahora).
 - `public/media/hero/` y `public/media/sobremi/` — medias del hero y "Sobre mí" (placeholders).
-- `public/cv/` — colocar aquí `CV_Hernan_Guevara.pdf`.
+- `public/cv/CV_Hernan_Guevara_Full_Stack_web.pdf` — CV publicado en el sitio.
 
 El contenido que falta completar está listado en `PENDIENTES.md`.
 

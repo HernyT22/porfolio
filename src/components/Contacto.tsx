@@ -48,7 +48,13 @@ export default function Contacto() {
             <ArrowUpRight size={18} className="contacto-link__arrow" />
           </a>
 
-          <a className="contacto-link contacto-link--cv" href={site.cvPath} download>
+          <a
+            className="contacto-link contacto-link--cv"
+            href={site.cvPath}
+            download="CV_Hernan_Guevara.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             <span className="contacto-link__icon" aria-hidden="true">
               <DownloadIcon size={20} />
             </span>

@@ -1,5 +1,15 @@
 import { education } from '../data/education'
+import Window from './Window'
 import './Educacion.css'
+
+function CredentialCheck() {
+  return (
+    <svg className="edu-card__credential-icon" viewBox="0 0 18 18" aria-hidden="true" focusable="false">
+      <circle cx="9" cy="9" r="7" />
+      <path d="m5.5 9 2.2 2.2 4.8-4.8" />
+    </svg>
+  )
+}
 
 export default function Educacion() {
   return (
@@ -11,40 +21,67 @@ export default function Educacion() {
         </div>
 
         <div className="educacion__grid">
-          <div className="educacion__main">
-            <article className="edu-card edu-card--degree" data-reveal-item>
-              <p className="edu-card__label">Carrera</p>
-              <h3 className="edu-card__degree-title">{education.degree.title}</h3>
-              <p className="edu-card__meta">
-                <span className="edu-card__place">{education.degree.place}</span>
-                <span className="edu-card__sep" aria-hidden="true">·</span>
-                <span className="edu-card__period">{education.degree.period}</span>
-              </p>
-            </article>
+          {education.programs.map((program) => (
+            <Window
+              className="edu-window"
+              title={`${program.institution.toLowerCase()} — educación`}
+              key={program.key}
+            >
+              <article className="edu-card" data-reveal-item>
+                <header className="edu-card__header">
+                  <img
+                    className={`edu-card__logo ${program.logoClass}`.trim()}
+                    src={program.logo}
+                    alt={program.logoAlt}
+                    width="48"
+                    height="48"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <div className="edu-card__heading">
+                    <h3 className="edu-card__title">{program.title}</h3>
+                    <p className="edu-card__meta">
+                      <span>{program.institution}</span>
+                      <span className="edu-card__sep" aria-hidden="true">·</span>
+                      <span className="edu-card__period">{program.period}</span>
+                    </p>
+                  </div>
+                </header>
 
-            <div className="educacion__block" data-reveal-item>
-              <p className="edu-card__label">Certificaciones</p>
-              <ul className="edu-certs">
-                {education.certifications.map((c) => (
-                  <li className="edu-certs__item" key={`${c.name}-${c.year}`}>
-                    <div className="edu-certs__main">
-                      <span className="edu-certs__name">{c.name}</span>
-                      <span className="edu-certs__org">{c.org}</span>
-                    </div>
-                    <span className="edu-certs__year">{c.year}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-
-          <aside className="educacion__side" data-reveal-item>
-            <div className="edu-card">
-              <p className="edu-card__label">Idiomas</p>
-              <p className="edu-card__text">{education.languages}</p>
-            </div>
-          </aside>
+                <div className="edu-card__details">
+                  <p className="edu-card__description">
+                    <span className="edu-card__detail-label">Institución</span>
+                    {program.institutionDescription}
+                  </p>
+                  <p className="edu-card__description">
+                    <span className="edu-card__detail-label">Formación</span>
+                    {program.formation}
+                  </p>
+                  <div className="edu-card__credentials">
+                    <p className="edu-card__detail-label">{program.credentialsLabel}</p>
+                    <ul className="edu-card__credential-list">
+                      {program.credentials.map((credential) => (
+                        <li
+                          className="edu-card__credential"
+                          data-reveal-item
+                          key={`${credential.name}-${credential.year}`}
+                        >
+                          <CredentialCheck />
+                          <span className="edu-card__credential-name">{credential.name}</span>
+                          <span className="edu-card__credential-year">{credential.year}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              </article>
+            </Window>
+          ))}
         </div>
+
+        <p className="educacion__languages" data-reveal-item>
+          <span>Idiomas</span> {education.languages}
+        </p>
       </div>
     </section>
   )

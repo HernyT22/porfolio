@@ -70,11 +70,7 @@ export default function ProjectCard({ project }: { project: Project }) {
             >
               <ArrowUpRight size={18} />
             </a>
-          ) : (
-            <span className="project-card__external project-card__external--muted" aria-label="Sin sitio público" title="Sin sitio público">
-              <ArrowUpRight size={18} />
-            </span>
-          )}
+          ) : null}
         </div>
       </div>
     </article>

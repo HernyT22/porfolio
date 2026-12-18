@@ -31,7 +31,7 @@ export const projects: Project[] = [
     short:
       'Sitio, panel y API con buscador por ubicación y precios en doble moneda. Bots que cargan y editan propiedades en varios portales.',
     stack: ['React', 'TypeScript', 'Node.js', 'MySQL', 'FastAPI'],
-    liveUrl: 'https://zeltainmobiliaria.com',
+    liveUrl: 'https://web.zeltainmobiliaria.com/',
     client: 'Zelta Inmobiliaria',
     tagline:
       'Plataforma de gestión, sitio público y bots que publican las propiedades solos en todos los portales.',
@@ -75,6 +75,7 @@ export const projects: Project[] = [
     short:
       'Tienda full stack con panel, variantes y descuentos, pagos con Nave y facturación electrónica AFIP.',
     stack: ['React', 'Vite', 'Supabase', 'Nave'],
+    liveUrl: 'https://kinexsportmdz.com/',
     client: 'Kinexsport',
     tagline:
       'Tienda online full stack con panel de administración, pagos y facturación integrada.',
@@ -106,7 +107,7 @@ export const projects: Project[] = [
     short:
       'Sitio multilenguaje (ES/EN/PT) para alquiler de autos en Mendoza, con SEO local.',
     stack: ['React', 'TypeScript', 'Tailwind'],
-    liveUrl: 'https://coneccar.rent',
+    liveUrl: 'https://coneccar-rent.com/',
     client: 'ConecCar.rent',
     tagline:
       'Sitio corporativo multilenguaje para alquiler de autos en Mendoza, pensado para posicionar en buscadores.',
@@ -137,6 +138,7 @@ export const projects: Project[] = [
     short:
       'Stock y ventas desde el celular, con un panel propio para cada negocio.',
     stack: ['React', 'Node.js', 'MySQL'],
+    liveUrl: 'https://moviapp.verdaclothing.com/',
     client: 'Movi App',
     tagline:
       'PWA para gestionar stock y ventas desde el celular, con un panel propio para cada negocio.',
@@ -166,6 +168,7 @@ export const projects: Project[] = [
     year: '2026',
     short: 'Proyecto en marcha para Verda. Detalle del caso próximamente.',
     stack: ['React'],
+    liveUrl: 'https://verda.verdaclothing.com/',
     client: 'Verda',
     tagline: 'Proyecto en marcha para Verda. Detalle del caso próximamente.',
     how: '[Completar: cómo surgió el proyecto y qué necesidad tenía el cliente.]',

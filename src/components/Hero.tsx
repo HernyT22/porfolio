@@ -122,7 +122,13 @@ export default function Hero() {
               <span>Ver proyectos</span>
               <ArrowRight size={18} />
             </a>
-            <a className="btn btn--ghost" href={site.cvPath} download>
+            <a
+              className="btn btn--ghost"
+              href={site.cvPath}
+              download="CV_Hernan_Guevara.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               <DownloadIcon size={18} />
               <span>Descargar CV</span>
             </a>

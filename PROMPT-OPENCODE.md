@@ -35,7 +35,7 @@ Separá el **contenido** (textos, datos) en `src/data/*` para que sea fácil de 
 En el ZIP que acompaña este prompt vienen los **logos de empresas** (PNG transparente, para fondo oscuro). Copialos a `public/media/logos/`:
 `zelta.png`, `kinexsport.png`, `coneccar.png`, `movi.png`, `verda.png`.
 
-El **CV en PDF** lo provee el dueño aparte: cuando esté, va en `public/cv/CV_Hernan_Guevara.pdf` y todos los botones "Descargar CV" deben apuntar ahí (`/cv/CV_Hernan_Guevara.pdf`, `download`). Hasta tener el archivo, dejá el link apuntando a esa ruta.
+El **CV en PDF** va en `public/cv/CV_Hernan_Guevara_Full_Stack_web.pdf`. Todos los enlaces "Descargar CV" deben apuntar a `/cv/CV_Hernan_Guevara_Full_Stack_web.pdf`, incluir `download="CV_Hernan_Guevara.pdf"` y abrir en una pestaña nueva.
 
 Para el resto de medias (portadas de proyecto, galerías, mockup del hero, foto de "Sobre mí"), **todavía no hay archivos**. Dejá slots con un placeholder: un recuadro gris (`--surface2`) con una etiqueta en Ubuntu Mono ("captura / video", "captura 1", etc.) y un ícono play en SVG. Usá `aspect-ratio` para reservar el espacio. Creá las carpetas `public/media/proyectos/{slug}/`, `public/media/hero/`, `public/media/sobremi/` vacías. **No uses ninguna foto personal de Hernán** (se va a definir otra foto aparte): en "Sobre mí" dejá un placeholder cuadrado.
 

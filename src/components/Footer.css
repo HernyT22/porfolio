@@ -13,10 +13,19 @@
 }
 
 .footer__copy,
-.footer__location {
+.footer__location,
+.footer__cv {
   font-family: var(--mono);
   font-size: 13px;
   color: var(--muted2);
+}
+
+.footer__cv {
+  transition: color var(--transition);
+}
+
+.footer__cv:hover {
+  color: var(--accent);
 }
 
 @media (max-width: 560px) {

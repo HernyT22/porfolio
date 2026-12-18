@@ -89,7 +89,14 @@ export default function TopBar({ variant = 'home' }: Props) {
                   {item.label}
                 </a>
               ))}
-              <a className="topbar__cv" href={site.cvPath} download onClick={() => setMenuOpen(false)}>
+              <a
+                className="topbar__cv"
+                href={site.cvPath}
+                download="CV_Hernan_Guevara.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setMenuOpen(false)}
+              >
                 <span className="topbar__cv-label">Descargar CV</span>
                 <span className="topbar__cv-label topbar__cv-label--short">CV</span>
               </a>

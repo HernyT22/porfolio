@@ -13,10 +13,8 @@ Cosas que quedaron con placeholder o que el dueño debe completar.
 Mientras no haya archivos, el sitio muestra placeholders grises con la etiqueta correspondiente.
 
 ## Contenido / datos a confirmar
-- **CV:** colocar el PDF en `public/cv/CV_Hernan_Guevara.pdf` (los botones ya apuntan a `/cv/CV_Hernan_Guevara.pdf`).
 - **LinkedIn:** confirmar la URL real del perfil. Actualmente apunta a `https://www.linkedin.com/in/hernan-guevara` (placeholder) en `src/data/site.ts`.
-- **URL en vivo de Zelta:** confirmar la URL pública. Actualmente `https://zeltainmobiliaria.com` en `src/data/projects.ts`.
-- **URL en vivo de Kinexsport:** agregar cuando exista (`liveUrl` en `src/data/projects.ts`).
+- **URL en vivo de Zelta:** confirmar que la URL pública sea `https://web.zeltainmobiliaria.com/` (`liveUrl` en `src/data/projects.ts`).
 - **Testimonios:** reemplazar el texto lorem ipsum por testimonios reales en `src/data/testimonials.ts`.
 - **Casos de proyecto (Kinexsport, ConecCar, Movi, Verda):** completar en `src/data/projects.ts` los campos marcados como `[Completar]` (cómo surgió, rol, decisiones técnicas, resultados, próximos pasos).
 - **Caso Zelta:** completar "otros resultados o métricas" y "qué falta hoy o qué se viene".

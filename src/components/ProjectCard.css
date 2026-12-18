@@ -163,11 +163,6 @@
   background: var(--surface2);
 }
 
-.project-card__external--muted {
-  opacity: 0.35;
-  pointer-events: none;
-}
-
 @media (max-width: 600px) {
   .project-card__body {
     padding: 20px 18px 18px;
