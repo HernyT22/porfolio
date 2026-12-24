@@ -6,8 +6,9 @@ import Footer from '../components/Footer'
 import TechChip from '../components/TechChip'
 import WindowFrame from '../components/WindowFrame'
 import { ArrowLeft, ArrowRight, ArrowUpRight, ExternalIcon, PlayIcon } from '../components/Icons'
-import ZeltaHero from '../components/ZeltaHero'
-import ZeltaGallery from '../components/ZeltaGallery'
+import LiveHero from '../components/LiveHero'
+import MediaGallery from '../components/MediaGallery'
+import { projectMedia } from '../data/projectMedia'
 import { useReveal } from '../hooks/useReveal'
 import './CasePage.css'
 
@@ -48,6 +49,7 @@ export default function CasePage() {
     )
   }
 
+  const media = projectMedia[project.slug]
   const prev = index > 0 ? projects[index - 1] : null
   const next = index >= 0 && index < projects.length - 1 ? projects[index + 1] : null
   const gallery = Array.from({ length: project.galleryCount }, (_, i) => i + 1)
@@ -91,15 +93,15 @@ export default function CasePage() {
 
             <div data-reveal-item>
               <WindowFrame
-                title={project.slug === 'zelta' ? 'zelta — Web' : `${project.name.toLowerCase()} — Vista principal`}
+                title={media ? `${media.slug} — Web` : `${project.name.toLowerCase()} — Vista principal`}
                 className="case-hero__media"
                 toolbar={
-                  project.slug === 'zelta' ? (
+                  media ? (
                     <>
-                      <span className="case-hero__url" title="https://web.zeltainmobiliaria.com">
-                        web.zeltainmobiliaria.com
+                      <span className="case-hero__url" title={media.liveUrl}>
+                        {new URL(media.liveUrl).host}
                       </span>
-                      <a className="btn btn--primary case-hero__open" href="https://web.zeltainmobiliaria.com" target="_blank" rel="noopener noreferrer">
+                      <a className="btn btn--primary case-hero__open" href={media.liveUrl} target="_blank" rel="noopener noreferrer">
                         <span>Abrir sitio</span>
                         <ExternalIcon size={14} />
                       </a>
@@ -107,9 +109,9 @@ export default function CasePage() {
                   ) : undefined
                 }
               >
-              <div className={`case-hero__media-inner${project.slug === 'zelta' ? ' case-hero__media-inner--live' : ''}`}>
-                {project.slug === 'zelta' ? (
-                  <ZeltaHero />
+              <div className={`case-hero__media-inner${media ? ' case-hero__media-inner--live' : ''}`}>
+                {media ? (
+                  <LiveHero key={media.slug} media={media} />
                 ) : (
                   <Placeholder label="Captura o video principal del proyecto" />
                 )}
@@ -198,14 +200,17 @@ export default function CasePage() {
                       </li>
                     ))}
                   </ul>
+                  {project.learnedClosing ? (
+                    <p className="case-block__text case-block__closing">{project.learnedClosing}</p>
+                  ) : null}
                 </article>
               ) : null}
 
               <article className="case-block case-block--gallery" data-reveal-item>
                 <p className="kicker">Galería</p>
                 <h2 className="case-block__title">Capturas</h2>
-                {project.slug === 'zelta' ? (
-                  <ZeltaGallery />
+                {media ? (
+                  <MediaGallery key={media.slug} media={media} />
                 ) : (
                   <div className="case-gallery">
                     {gallery.map((n) => (

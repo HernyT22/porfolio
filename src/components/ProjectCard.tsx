@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
-import { zeltaCard } from '../data/zeltaMedia'
+import { projectMedia } from '../data/projectMedia'
 import type { Project } from '../data/projects'
 import { ArrowUpRight, PlayIcon } from './Icons'
 import TechChip from './TechChip'
@@ -11,7 +11,7 @@ export default function ProjectCard({ project }: { project: Project }) {
   const to = `/proyecto/${project.slug}`
   const total = project.stackGroups ? project.stackGroups.reduce((n, g) => n + g.items.length, 0) : project.stack.length
   const extra = total - project.stack.length
-  const isZelta = project.slug === 'zelta'
+  const card = projectMedia[project.slug]?.card
   const videoRef = useRef<HTMLVideoElement>(null)
   const cardRef = useRef<HTMLElement>(null)
 
@@ -50,18 +50,18 @@ export default function ProjectCard({ project }: { project: Project }) {
 
       <div className="project-card__media-link">
         <WindowFrame title={`${project.name.toLowerCase()} — Archivos`} className="project-card__window">
-          <div className={`project-card__media${isZelta ? ' project-card__media--video' : ''}`}>
-            {isZelta ? (
+          <div className={`project-card__media${card ? ' project-card__media--video' : ''}`}>
+            {card ? (
               <>
-                <img src={zeltaCard.poster} alt={zeltaCard.alt} width={1920} height={1080} decoding="async" />
+                <img src={card.poster} alt={card.alt} width={1920} height={1080} decoding="async" />
                 <video
                   ref={videoRef}
-                  src={zeltaCard.video}
+                  src={card.video}
                   muted
                   loop
                   playsInline
                   preload="none"
-                  poster={zeltaCard.poster}
+                  poster={card.poster}
                   aria-hidden="true"
                   tabIndex={-1}
                 />

@@ -1,0 +1,211 @@
+export type MediaShot = { file: string; caption: string; alt: Record<'desktop' | 'mobile', string> }
+export type MediaTab = {
+  id: string
+  label: string
+  videoCaption: string
+  /** muestra los epígrafes visibles (el texto igual se usa como aria-label) */
+  showCaptions: boolean
+  shots: MediaShot[]
+}
+export type ProjectMedia = {
+  slug: string
+  liveUrl: string
+  liveTitle: string
+  card: { poster: string; video: string; alt: string }
+  tabs: MediaTab[]
+}
+
+export const mediaPath = (slug: string, tab: string, view: string, file: string) =>
+  `/media/proyectos/${slug}/${tab}/${view}/${file}`
+
+const card = (slug: string, alt: string) => ({
+  poster: mediaPath(slug, 'web', 'desktop', 'portada.webp'),
+  video: mediaPath(slug, 'web', 'desktop', 'demo.mp4'),
+  alt,
+})
+
+const zeltaTabs: MediaTab[] = [
+  {
+    id: 'web',
+    label: 'Web',
+    showCaptions: false,
+    videoCaption: 'Recorrido por el sitio público de Zelta: buscador, destacados y ficha de propiedad.',
+    shots: [
+      {
+        file: 'portada.webp',
+        caption: 'Portada con el buscador por ubicación',
+        alt: {
+          desktop: 'Portada del sitio de Zelta en escritorio, con el buscador de propiedades por ubicación',
+          mobile: 'Portada del sitio de Zelta en celular, con el buscador de propiedades por ubicación',
+        },
+      },
+      {
+        file: 'destacados.webp',
+        caption: 'Propiedades destacadas con precio en doble moneda',
+        alt: {
+          desktop: 'Sección de propiedades destacadas del sitio de Zelta en escritorio, con precios en pesos y dólares',
+          mobile: 'Sección de propiedades destacadas del sitio de Zelta en celular, con precios en pesos y dólares',
+        },
+      },
+      {
+        file: 'ficha.webp',
+        caption: 'Ficha completa de una propiedad',
+        alt: {
+          desktop: 'Ficha de una propiedad en el sitio de Zelta en escritorio, con fotos, detalles y ubicación',
+          mobile: 'Ficha de una propiedad en el sitio de Zelta en celular, con fotos, detalles y ubicación',
+        },
+      },
+    ],
+  },
+  {
+    id: 'pwa',
+    label: 'App',
+    showCaptions: false,
+    videoCaption:
+      'Recorrido por la App de gestión: login, fichas, filtro por ID, administración, edición y notificaciones de las automatizaciones.',
+    shots: [
+      {
+        file: 'portada.webp',
+        caption: 'Listado de fichas con filtro por ID',
+        alt: {
+          desktop: 'Pantalla principal de la app de gestión de Zelta en escritorio, con el listado de fichas y datos personales difuminados',
+          mobile: 'Pantalla principal de la app de gestión de Zelta en celular, con el listado de fichas y datos personales difuminados',
+        },
+      },
+      {
+        file: 'edicion.webp',
+        caption: 'Edición de una propiedad desde el panel',
+        alt: {
+          desktop: 'Formulario de edición de una propiedad en la app de Zelta en escritorio, con datos personales difuminados',
+          mobile: 'Formulario de edición de una propiedad en la app de Zelta en celular, con datos personales difuminados',
+        },
+      },
+      {
+        file: 'automatizaciones.webp',
+        caption: 'Notificaciones de las automatizaciones al guardar',
+        alt: {
+          desktop: 'Notificaciones de las automatizaciones al guardar un cambio en la app de Zelta, en escritorio',
+          mobile: 'Notificaciones de las automatizaciones al guardar un cambio en la app de Zelta, en celular',
+        },
+      },
+    ],
+  },
+]
+
+const kinexsportTabs: MediaTab[] = [
+  {
+    id: 'web',
+    label: 'Tienda',
+    showCaptions: false,
+    videoCaption: 'Recorrido por la tienda de Kinexsport: portada, catálogo, ficha de producto y carrito.',
+    shots: [
+      {
+        file: 'portada.webp',
+        caption: 'Portada de la tienda',
+        alt: {
+          desktop: 'Portada de la tienda online de Kinexsport, en escritorio',
+          mobile: 'Portada de la tienda online de Kinexsport, en celular',
+        },
+      },
+      {
+        file: 'catalogo.webp',
+        caption: 'Catálogo con categorías y precios',
+        alt: {
+          desktop: 'Catálogo de Kinexsport con categorías, precios y descuentos, en escritorio',
+          mobile: 'Catálogo de Kinexsport con categorías, precios y descuentos, en celular',
+        },
+      },
+      {
+        file: 'ficha.webp',
+        caption: 'Ficha de producto con variantes',
+        alt: {
+          desktop: 'Ficha de un producto de Kinexsport con variantes, cuotas y botón de agregar al carrito, en escritorio',
+          mobile: 'Ficha de un producto de Kinexsport con variantes, cuotas y botón de agregar al carrito, en celular',
+        },
+      },
+    ],
+  },
+  {
+    id: 'mayorista',
+    label: 'Mayorista',
+    showCaptions: false,
+    videoCaption:
+      'Recorrido por el catálogo mayorista de Kinexsport: búsqueda, variantes, armado del pedido y resumen para enviarlo por WhatsApp.',
+    shots: [
+      {
+        file: 'portada.webp',
+        caption: 'Catálogo con precios mayoristas',
+        alt: {
+          desktop: 'Catálogo mayorista de Kinexsport con precios, stock y compra mínima, en escritorio',
+          mobile: 'Catálogo mayorista de Kinexsport con precios, stock y compra mínima, en celular',
+        },
+      },
+      {
+        file: 'producto.webp',
+        caption: 'Variante sumada al pedido',
+        alt: {
+          desktop: 'Variantes de un producto en el catálogo mayorista de Kinexsport, con una sumada al pedido, en escritorio',
+          mobile: 'Variantes de un producto en el catálogo mayorista de Kinexsport, con una sumada al pedido, en celular',
+        },
+      },
+      {
+        file: 'pedido.webp',
+        caption: 'Resumen del pedido antes de enviarlo',
+        alt: {
+          desktop: 'Resumen de un pedido mayorista de Kinexsport con el botón para enviarlo por WhatsApp, en escritorio',
+          mobile: 'Resumen de un pedido mayorista de Kinexsport con el botón para enviarlo por WhatsApp, en celular',
+        },
+      },
+    ],
+  },
+  {
+    id: 'admin',
+    label: 'Admin',
+    showCaptions: false,
+    videoCaption:
+      'Recorrido por el panel de Kinexsport: login, productos, edición y alta, pedidos y reseñas. Los datos sensibles están difuminados.',
+    shots: [
+      {
+        file: 'portada.webp',
+        caption: 'Listado de productos',
+        alt: {
+          desktop: 'Panel de Kinexsport con el listado de productos, precios y stock, en escritorio',
+          mobile: 'Panel de Kinexsport con el listado de productos, precios y stock, en celular',
+        },
+      },
+      {
+        file: 'edicion.webp',
+        caption: 'Edición de un producto',
+        alt: {
+          desktop: 'Formulario de edición de un producto en el panel de Kinexsport, con datos sensibles difuminados, en escritorio',
+          mobile: 'Formulario de edición de un producto en el panel de Kinexsport, con datos sensibles difuminados, en celular',
+        },
+      },
+      {
+        file: 'detalle-pedido.webp',
+        caption: 'Detalle de un pedido',
+        alt: {
+          desktop: 'Detalle de un pedido en el panel de Kinexsport, con los datos del comprador difuminados, en escritorio',
+          mobile: 'Detalle de un pedido en el panel de Kinexsport, con los datos del comprador difuminados, en celular',
+        },
+      },
+    ],
+  },
+]
+
+export const projectMedia: Record<string, ProjectMedia | undefined> = {
+  zelta: {
+    slug: 'zelta',
+    liveUrl: 'https://web.zeltainmobiliaria.com',
+    liveTitle: 'Web de Zelta Inmobiliaria en vivo',
+    card: card('zelta', 'Portada del sitio web de Zelta Inmobiliaria con el buscador de propiedades'),
+    tabs: zeltaTabs,
+  },
+  kinexsport: {
+    slug: 'kinexsport',
+    liveUrl: 'https://kinexsportmdz.com',
+    liveTitle: 'Tienda de Kinexsport en vivo',
+    card: card('kinexsport', 'Portada de la tienda online de Kinexsport'),
+    tabs: kinexsportTabs,
+  },
+}

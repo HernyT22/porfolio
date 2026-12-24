@@ -1,19 +1,19 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import WindowFrame from './WindowFrame'
-import { zeltaPath, zeltaTabs } from '../data/zeltaMedia'
-import './ZeltaGallery.css'
+import { mediaPath, type ProjectMedia } from '../data/projectMedia'
+import './MediaGallery.css'
 
 type View = 'desktop' | 'mobile'
 
-export default function ZeltaGallery() {
-  const [tabId, setTabId] = useState<'web' | 'pwa'>('web')
+export default function MediaGallery({ media }: { media: ProjectMedia }) {
+  const [tabId, setTabId] = useState(media.tabs[0].id)
   const [view, setView] = useState<View>('desktop')
   const [zoom, setZoom] = useState<number | null>(null)
   const closeRef = useRef<HTMLButtonElement>(null)
   const lastFocus = useRef<HTMLElement | null>(null)
 
-  const tab = zeltaTabs.find((t) => t.id === tabId)!
+  const tab = media.tabs.find((t) => t.id === tabId)!
   const close = useCallback(() => {
     setZoom(null)
     lastFocus.current?.focus()
@@ -44,14 +44,16 @@ export default function ZeltaGallery() {
 
   const onTabKey = (e: React.KeyboardEvent) => {
     if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return
-    setTabId((t) => (t === 'web' ? 'pwa' : 'web'))
+    const d = e.key === 'ArrowRight' ? 1 : -1
+    const i = media.tabs.findIndex((t) => t.id === tabId)
+    setTabId(media.tabs[(i + d + media.tabs.length) % media.tabs.length].id)
   }
 
   return (
     <div className="zgal">
       <div className="zgal__bar">
         <div className="zgal__tabs" role="tablist" aria-label="Producto" onKeyDown={onTabKey}>
-          {zeltaTabs.map((t) => (
+          {media.tabs.map((t) => (
             <button
               key={t.id}
               role="tab"
@@ -84,12 +86,12 @@ export default function ZeltaGallery() {
         <figure className={`zgal__video zgal__video--${view}`}>
           <video
             key={`${tabId}-${view}`}
-            src={zeltaPath(tabId, view, 'demo.mp4')}
+            src={mediaPath(media.slug, tabId, view, 'demo.mp4')}
             controls
             muted
             playsInline
             preload="none"
-            poster={zeltaPath(tabId, view, tab.shots[0].file)}
+            poster={mediaPath(media.slug, tabId, view, tab.shots[0].file)}
             aria-label={tab.videoCaption}
           />
           <figcaption>{tab.videoCaption}</figcaption>
@@ -97,7 +99,7 @@ export default function ZeltaGallery() {
 
         <ul className={`zgal__shots zgal__shots--${view}`}>
           {tab.shots.map((s, i) => {
-            const src = zeltaPath(tabId, view, s.file)
+            const src = mediaPath(media.slug, tabId, view, s.file)
             return (
               <li key={`${tabId}-${view}-${s.file}`}>
                 <figure>
@@ -131,14 +133,14 @@ export default function ZeltaGallery() {
             <div className="zlb" onClick={(e) => e.target === e.currentTarget && close()}>
               <WindowFrame
                 className={`zlb__frame zlb__frame--${view}`}
-                title={`zelta — ${tab.label}`}
+                title={`${media.slug} — ${tab.label}`}
                 onClose={close}
                 closeRef={closeRef}
               >
                 <div className="zlb__scroll" onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true" aria-label={tab.shots[zoom].caption}>
                   <img
                     key={`${tabId}-${view}-${zoom}`}
-                    src={zeltaPath(tabId, view, tab.shots[zoom].file)}
+                    src={mediaPath(media.slug, tabId, view, tab.shots[zoom].file)}
                     alt={tab.shots[zoom].alt[view]}
                   />
                 </div>

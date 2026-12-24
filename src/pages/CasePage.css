@@ -112,6 +112,10 @@
   max-width: 760px;
 }
 
+.case-block__closing {
+  margin-top: 24px;
+}
+
 .case-list {
   list-style: none;
   padding: 0;
