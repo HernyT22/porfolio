@@ -10,11 +10,16 @@ export type Project = {
   stack: string[]
   /** Stack completo agrupado (página del caso). */
   stackGroups?: { title: string; items: string[] }[]
+  /** Stack de la página del caso, sin agrupar (si difiere del de la tarjeta). */
+  caseStack?: string[]
   liveUrl?: string
   repoUrl?: string
+  metaDescription?: string
+  showStatusInAside?: boolean
   client: string
   tagline: string
   how: string
+  understanding?: string[]
   what: string[]
   role: string
   decisions: { title: string; text: string }[]
@@ -174,29 +179,47 @@ export const projects: Project[] = [
     type: 'Web corporativa',
     status: 'active',
     statusLabel: 'activo',
-    year: '2024',
-    short:
-      'Sitio multilenguaje (ES/EN/PT) para alquiler de autos en Mendoza, con SEO local.',
-    stack: ['React', 'TypeScript', 'Tailwind'],
+    year: '2026',
+    short: 'Sitio web en tres idiomas para una rentadora de autos de Mendoza, con buscador de flota, consultas por WhatsApp y SEO.',
+    stack: ['React', 'TypeScript', 'Tailwind CSS', 'i18next'],
+    caseStack: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'i18next', 'Framer Motion', 'Google Analytics'],
     liveUrl: 'https://coneccar-rent.com/',
-    client: 'ConecCar.rent',
-    tagline:
-      'Sitio corporativo multilenguaje para alquiler de autos en Mendoza, pensado para posicionar en buscadores.',
-    how: '[Completar: cómo surgió el proyecto y qué necesidad tenía el cliente.]',
+    client: 'ConecCar Rent',
+    showStatusInAside: true,
+    tagline: 'Sitio web en tres idiomas para una rentadora de autos de Mendoza, con buscador de flota, consultas por WhatsApp y SEO.',
+    metaDescription: 'Sitio web en tres idiomas para una rentadora de autos de Mendoza, con buscador de flota, consultas por WhatsApp y SEO.',
+    how: 'ConecCar Rent nació en 2026 y empezaba de cero en internet: no tenía sitio, dominio, hosting ni correo propio. Necesitaba mostrar su flota, transmitir confianza y recibir consultas de turistas y de mendocinos.',
+    understanding: [
+      'Relevamiento: armé un formulario de 38 preguntas sobre el negocio, la flota, los clientes, los pagos y los aspectos legales, y lo complementé con reuniones.',
+      'Escuchar más allá del pedido: surgió un público que no era obvio, el mendocino que se queda sin auto y necesita uno por un día.',
+      'Resolver lo que faltaba: el logo estaba en baja resolución y no había fotos de todos los autos ni de los destinos. Organicé el material y usé imágenes de stock donde hacía falta.',
+      'Acuerdos claros: trabajé con alcance, presupuesto, control de cambios y actas de entrega por escrito.',
+    ],
     what: [
-      'Sitio multilenguaje en español, inglés y portugués.',
-      'Estructura pensada para SEO local en Mendoza.',
-      'Diseño claro orientado a la consulta y reserva.',
+      'Flota con buscador, filtros por categoría, orden por precio y una ficha por vehículo.',
+      'Sitio en español, inglés y portugués.',
+      'Consultas por WhatsApp, teléfono y formulario, medidas con Google Analytics.',
+      'Destinos, reseñas, medios de pago y centro de ayuda.',
+      'Dominio, correo empresarial y Perfil de Empresa de Google.',
     ],
-    role: '[Completar: rol y alcance del trabajo.]',
+    role: 'Me encargué del proyecto de punta a punta: relevé el negocio, diseñé y desarrollé el sitio, lo publiqué y después trabajé su SEO, en contacto directo con la clienta.',
     decisions: [
-      {
-        title: '[Completar: decisión técnica]',
-        text: '[Completar: por qué y qué impacto tuvo.]',
-      },
+      { title: 'Investigación', text: 'Busqué palabras clave por mercado: Argentina, Reino Unido y Brasil.' },
+      { title: 'Contenido', text: 'Reescribí los textos con esas búsquedas y los adapté a los tres idiomas.' },
+      { title: 'SEO técnico', text: 'Páginas prerenderizadas, metadatos propios, datos estructurados, sitemap y URLs canónicas.' },
+      { title: 'Velocidad', text: 'Imágenes adaptadas a cada pantalla, fuentes propias e idiomas que se cargan solo cuando se usan.' },
     ],
-    results: ['[Completar: resultados o métricas]'],
-    next: ['[Completar: próximos pasos]'],
+    results: [
+      'De cero a una presencia completa: sitio, dominio, correo y perfil de Google.',
+      'Relación que continuó: después de entregar la web, la clienta contrató el servicio de SEO.',
+      'Consultas medibles: se sabe si cada contacto llega por WhatsApp, teléfono o formulario.',
+    ],
+    next: ['URLs propias para inglés y portugués, así Google puede indexar cada idioma.'],
+    learned: [
+      'Preguntar bien ahorra trabajo: un buen relevamiento ordena el proyecto antes de programar.',
+      'Traducir lo técnico: explicar el SEO con palabras simples y sin prometer posiciones.',
+      'El SEO empieza en el código: la estructura y la velocidad importan tanto como los textos.',
+    ],
     galleryCount: 3,
   },
   {

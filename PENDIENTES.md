@@ -4,7 +4,6 @@ Cosas que quedaron con placeholder o que el dueño debe completar.
 
 ## Medias (colocar archivos reales)
 - `public/media/hero/` — mockup o video del hero (NO usar foto personal de Hernán).
-- `public/media/proyectos/coneccar/` — portada + galería.
 - `public/media/proyectos/movi/` — portada + galería.
 - `public/media/proyectos/verda/` — portada + galería.
 
@@ -15,7 +14,7 @@ Mientras no haya archivos, el sitio muestra placeholders grises con la etiqueta 
 - **URL en vivo de Zelta:** confirmar que la URL pública sea `https://web.zeltainmobiliaria.com/` (`liveUrl` en `src/data/projects.ts`).
 - **Testimonios:** reemplazar el texto lorem ipsum por testimonios reales en `src/data/testimonials.ts`.
 - **Caso Kinexsport:** revisar el texto redactado a partir del código.
-- **Casos de proyecto (ConecCar, Movi, Verda):** completar en `src/data/projects.ts` los campos marcados como `[Completar]` (cómo surgió, rol, decisiones técnicas, resultados, próximos pasos).
+- **Casos de proyecto (Movi, Verda):** completar en `src/data/projects.ts` los campos marcados como `[Completar]` (cómo surgió, rol, decisiones técnicas, resultados, próximos pasos).
 - **Repositorios:** agregar `repoUrl` en `src/data/projects.ts` si se quiere mostrar el botón de repositorio en algún caso.
 
 ## Íconos de tecnologías (simple-icons)

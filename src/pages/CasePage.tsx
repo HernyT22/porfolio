@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { getProject, getProjectIndex, projects } from '../data/projects'
 import { site } from '../data/site'
@@ -28,6 +29,17 @@ export default function CasePage() {
   const { slug } = useParams<{ slug: string }>()
   const project = slug ? getProject(slug) : undefined
   const index = slug ? getProjectIndex(slug) : -1
+  const metaDescription = project?.metaDescription
+
+  useEffect(() => {
+    const meta = document.querySelector<HTMLMetaElement>('meta[name="description"]')
+    if (!meta || !metaDescription) return
+    const previous = meta.content
+    meta.content = metaDescription
+    return () => {
+      meta.content = previous
+    }
+  }, [metaDescription])
 
   if (!project) {
     return (
@@ -129,6 +141,21 @@ export default function CasePage() {
                 <h2 className="case-block__title">El problema</h2>
                 <p className="case-block__text">{project.how}</p>
               </article>
+
+              {project.understanding ? (
+                <article className="case-block" data-reveal-item>
+                  <p className="kicker">El cliente</p>
+                  <h2 className="case-block__title">Cómo entendí al cliente</h2>
+                  <ul className="case-list">
+                    {project.understanding.map((item) => (
+                      <li className="case-list__item" key={item}>
+                        <span className="case-list__bullet" aria-hidden="true" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </article>
+              ) : null}
 
               <article className="case-block" data-reveal-item>
                 <p className="kicker">Qué hace</p>
@@ -242,6 +269,12 @@ export default function CasePage() {
                     <dt>Año</dt>
                     <dd>{project.year}</dd>
                   </div>
+                  {project.showStatusInAside ? (
+                    <div className="case-aside__row">
+                      <dt>Estado</dt>
+                      <dd>{project.statusLabel}</dd>
+                    </div>
+                  ) : null}
                 </dl>
 
                 <div className="case-aside__stack">
@@ -259,7 +292,7 @@ export default function CasePage() {
                     ))
                   ) : (
                     <div className="case-aside__chips">
-                      {project.stack.map((s) => (
+                      {(project.caseStack ?? project.stack).map((s) => (
                         <TechChip name={s} key={s} />
                       ))}
                     </div>

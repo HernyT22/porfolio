@@ -104,6 +104,9 @@
   width: 100%;
   height: auto;
 }
+.zgal__shots--two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
 .zgal__shots--mobile figure {
   max-width: 220px;
   margin-inline: auto;
@@ -209,8 +212,13 @@
 }
 
 @media (max-width: 760px) {
-  .zgal__shots {
+  .zgal__shots,
+  .zgal__shots--two {
     grid-template-columns: 1fr;
+  }
+  .zgal__shots--mobile.zgal__shots--two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
   }
   .zgal__shots--mobile {
     grid-template-columns: repeat(3, minmax(0, 1fr));

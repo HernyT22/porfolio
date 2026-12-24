@@ -9,7 +9,7 @@ import './ProjectCard.css'
 
 export default function ProjectCard({ project }: { project: Project }) {
   const to = `/proyecto/${project.slug}`
-  const total = project.stackGroups ? project.stackGroups.reduce((n, g) => n + g.items.length, 0) : project.stack.length
+  const total = project.stackGroups ? project.stackGroups.reduce((n, g) => n + g.items.length, 0) : (project.caseStack ?? project.stack).length
   const extra = total - project.stack.length
   const card = projectMedia[project.slug]?.card
   const videoRef = useRef<HTMLVideoElement>(null)

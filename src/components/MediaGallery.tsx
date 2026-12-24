@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import WindowFrame from './WindowFrame'
-import { mediaPath, type ProjectMedia } from '../data/projectMedia'
+import { tabPath, type ProjectMedia } from '../data/projectMedia'
 import './MediaGallery.css'
 
 type View = 'desktop' | 'mobile'
@@ -86,20 +86,20 @@ export default function MediaGallery({ media }: { media: ProjectMedia }) {
         <figure className={`zgal__video zgal__video--${view}`}>
           <video
             key={`${tabId}-${view}`}
-            src={mediaPath(media.slug, tabId, view, 'demo.mp4')}
+            src={tabPath(media, tabId, view, tab.videoFile ?? 'demo.mp4')}
             controls
             muted
             playsInline
             preload="none"
-            poster={mediaPath(media.slug, tabId, view, tab.shots[0].file)}
+            poster={tabPath(media, tabId, view, tab.shots[0].file)}
             aria-label={tab.videoCaption}
           />
-          <figcaption>{tab.videoCaption}</figcaption>
+          {tab.showVideoCaption === false ? null : <figcaption>{tab.videoCaption}</figcaption>}
         </figure>
 
-        <ul className={`zgal__shots zgal__shots--${view}`}>
+        <ul className={`zgal__shots zgal__shots--${view}${tab.columns === 2 ? ' zgal__shots--two' : ''}`}>
           {tab.shots.map((s, i) => {
-            const src = mediaPath(media.slug, tabId, view, s.file)
+            const src = tabPath(media, tabId, view, s.file)
             return (
               <li key={`${tabId}-${view}-${s.file}`}>
                 <figure>
@@ -140,7 +140,7 @@ export default function MediaGallery({ media }: { media: ProjectMedia }) {
                 <div className="zlb__scroll" onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true" aria-label={tab.shots[zoom].caption}>
                   <img
                     key={`${tabId}-${view}-${zoom}`}
-                    src={mediaPath(media.slug, tabId, view, tab.shots[zoom].file)}
+                    src={tabPath(media, tabId, view, tab.shots[zoom].file)}
                     alt={tab.shots[zoom].alt[view]}
                   />
                 </div>

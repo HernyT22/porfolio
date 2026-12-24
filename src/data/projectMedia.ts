@@ -3,6 +3,12 @@ export type MediaTab = {
   id: string
   label: string
   videoCaption: string
+  /** nombre del video (por defecto demo.mp4) */
+  videoFile?: string
+  /** false: el texto del video queda solo como aria-label */
+  showVideoCaption?: boolean
+  /** columnas de capturas en desktop (por defecto 3) */
+  columns?: 2
   /** muestra los epígrafes visibles (el texto igual se usa como aria-label) */
   showCaptions: boolean
   shots: MediaShot[]
@@ -12,11 +18,20 @@ export type ProjectMedia = {
   liveUrl: string
   liveTitle: string
   card: { poster: string; video: string; alt: string }
+  /** medias sin carpeta por pestaña: proyectos/{slug}/{vista}/{archivo} */
+  flat?: boolean
+  /** imagen que reemplaza al iframe si el sitio no carga */
+  fallback?: { src: string; alt: string }
   tabs: MediaTab[]
 }
 
 export const mediaPath = (slug: string, tab: string, view: string, file: string) =>
   `/media/proyectos/${slug}/${tab}/${view}/${file}`
+
+const flatPath = (slug: string, view: string, file: string) => `/media/proyectos/${slug}/${view}/${file}`
+
+export const tabPath = (media: ProjectMedia, tab: string, view: string, file: string) =>
+  media.flat ? flatPath(media.slug, view, file) : mediaPath(media.slug, tab, view, file)
 
 const card = (slug: string, alt: string) => ({
   poster: mediaPath(slug, 'web', 'desktop', 'portada.webp'),
@@ -193,6 +208,106 @@ const kinexsportTabs: MediaTab[] = [
   },
 ]
 
+const coneccarTabs: MediaTab[] = [
+  {
+    id: 'recorrido',
+    label: 'Recorrido',
+    showCaptions: false,
+    showVideoCaption: false,
+    columns: 2,
+    videoFile: 'recorrido.mp4',
+    videoCaption: 'Recorrido por el sitio de ConecCar Rent',
+    shots: [
+      {
+        file: 'portada.webp',
+        caption: 'Portada',
+        alt: {
+          desktop: 'Portada del sitio de ConecCar Rent con el título de alquiler de autos en Mendoza, en escritorio',
+          mobile: 'Portada del sitio de ConecCar Rent con el título de alquiler de autos en Mendoza, en celular',
+        },
+      },
+      {
+        file: 'destinos.webp',
+        caption: 'Destinos',
+        alt: {
+          desktop: 'Sección de destinos de Mendoza en el sitio de ConecCar Rent, en escritorio',
+          mobile: 'Sección de destinos de Mendoza en el sitio de ConecCar Rent, en celular',
+        },
+      },
+      {
+        file: 'contacto.webp',
+        caption: 'Contacto',
+        alt: {
+          desktop: 'Sección de contacto de ConecCar Rent con formulario para pedir un llamado, en escritorio',
+          mobile: 'Sección de contacto de ConecCar Rent con formulario para pedir un llamado, en celular',
+        },
+      },
+      {
+        file: 'ayuda.webp',
+        caption: 'Centro de ayuda',
+        alt: {
+          desktop: 'Centro de ayuda de ConecCar Rent con información sobre el seguro, en escritorio',
+          mobile: 'Centro de ayuda de ConecCar Rent con información sobre el seguro, en celular',
+        },
+      },
+    ],
+  },
+  {
+    id: 'flota',
+    label: 'Flota',
+    showCaptions: false,
+    showVideoCaption: false,
+    columns: 2,
+    videoFile: 'flota.mp4',
+    videoCaption: 'Recorrido por la flota de ConecCar Rent',
+    shots: [
+      {
+        file: 'flota.webp',
+        caption: 'Flota',
+        alt: {
+          desktop: 'Flota de ConecCar Rent con buscador, filtros por categoría y orden por precio, en escritorio',
+          mobile: 'Flota de ConecCar Rent con buscador, filtros por categoría y orden por precio, en celular',
+        },
+      },
+      {
+        file: 'ficha.webp',
+        caption: 'Ficha de vehículo',
+        alt: {
+          desktop: 'Ficha de un vehículo de ConecCar Rent con fotos y características, en escritorio',
+          mobile: 'Ficha de un vehículo de ConecCar Rent con fotos y características, en celular',
+        },
+      },
+    ],
+  },
+  {
+    id: 'idiomas',
+    label: 'Idiomas',
+    showCaptions: false,
+    showVideoCaption: false,
+    columns: 2,
+    videoFile: 'idiomas.mp4',
+    videoCaption: 'Cambio de idioma en el sitio de ConecCar Rent',
+    shots: [
+      {
+        file: 'idioma-en.webp',
+        caption: 'Sitio en inglés',
+        alt: {
+          desktop: 'Portada del sitio de ConecCar Rent en inglés, en escritorio',
+          mobile: 'Portada del sitio de ConecCar Rent en inglés, en celular',
+        },
+      },
+      {
+        file: 'idioma-pt.webp',
+        caption: 'Sitio en portugués',
+        alt: {
+          desktop: 'Portada del sitio de ConecCar Rent en portugués, en escritorio',
+          mobile: 'Portada del sitio de ConecCar Rent en portugués, en celular',
+        },
+      },
+    ],
+  },
+]
+
 export const projectMedia: Record<string, ProjectMedia | undefined> = {
   zelta: {
     slug: 'zelta',
@@ -207,5 +322,21 @@ export const projectMedia: Record<string, ProjectMedia | undefined> = {
     liveTitle: 'Tienda de Kinexsport en vivo',
     card: card('kinexsport', 'Portada de la tienda online de Kinexsport'),
     tabs: kinexsportTabs,
+  },
+  coneccar: {
+    slug: 'coneccar',
+    liveUrl: 'https://coneccar-rent.com/',
+    liveTitle: 'Web de ConecCar Rent en vivo',
+    card: {
+      poster: flatPath('coneccar', 'desktop', 'portada.webp'),
+      video: flatPath('coneccar', 'desktop', 'recorrido.mp4'),
+      alt: 'Portada del sitio web de ConecCar Rent',
+    },
+    flat: true,
+    fallback: {
+      src: flatPath('coneccar', 'desktop', 'portada.webp'),
+      alt: 'Portada del sitio web de ConecCar Rent',
+    },
+    tabs: coneccarTabs,
   },
 }
